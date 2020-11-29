@@ -1,0 +1,3 @@
+# Welcome to the embconnect wiki!
+Just Maintaining my practice sessions here. Might be helpful to some x referring to these codes
+Not an optimised code can be referred for understanding concepts.
