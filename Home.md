@@ -4,3 +4,5 @@ Not an optimised code can be referred for understanding concepts.
 
 Github primly hosts system concepts, Linux kernel concepts and C logic. 
 
+
+[https://github.com/WebEm/embconnect/tree/master/c](https://github.com/WebEm/embconnect/tree/master/c)
