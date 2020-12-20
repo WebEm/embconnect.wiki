@@ -102,19 +102,17 @@ and use the platform_driver called "my_rtc".
 Driver binding is performed automatically by the driver core, invoking
 driver probe() after finding a match between device and driver.  If the
 probe() succeeds, the driver and device are bound as usual.  There are
-three different ways to find such a match:
+three different ways to find such a match
 
-    - Whenever a device is registered, the drivers for that bus are
-      checked for matches.  Platform devices should be registered very
-      early during system boot.
+Whenever a device is registered, the drivers for that bus are
+checked for matches.  Platform devices should be registered very
+early during system boot.
 
-    - When a driver is registered using platform_driver_register(), all
-      unbound devices on that bus are checked for matches.  Drivers
-      usually register later during booting, or by module loading.
+When a driver is registered using platform_driver_register(), all
+unbound devices on that bus are checked for matches.  Drivers
+usually register later during booting, or by module loading.
 
-    - Registering a driver using platform_driver_probe() works just like
-      using platform_driver_register(), except that the driver won't
-      be probed later if another device registers.  (Which is OK, since
-      this interface is only for use with non-hotpluggable devices.)
-
-
+Registering a driver using platform_driver_probe() works just like
+using platform_driver_register(), except that the driver won't
+be probed later if another device registers.  (Which is OK, since
+this interface is only for use with non-hotpluggable devices.)
