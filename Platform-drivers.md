@@ -1,3 +1,5 @@
+Contents from Linux Documentation.
+
 # Platform Bus
 * This is a virtual bus used to connect devices on the busses with minimal infrastructure. 
 * These are mainly used to integrate on-chip peripherals of the SOC(system on chip).
@@ -25,7 +27,7 @@ list of resources such as addresses and IRQs
         <font color="#87FFAF">struct</font> device   dev;
         u64             platform_dma_mask;
         <font color="#87FFAF">struct</font> device_dma_parameters dma_parms;
-        u32             num_resources;
+        u32             num_resources;``
         <font color="#87FFAF">struct</font> resource *resource;
 
         <font color="#87FFAF">const</font> <font color="#87FFAF">struct</font> platform_device_id *id_entry;
