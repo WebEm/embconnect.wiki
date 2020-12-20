@@ -1,10 +1,10 @@
-# Platform Bus:
+# Platform Bus
 * This is a virtual bus used to connect devices on the busses with minimal infrastructure. 
 * These are mainly used to integrate on-chip peripherals of the SOC(system on chip).
 * On chip controller/devices which does not dedicated bus will use a virtual platform bus.
 * Device enumeration happens through platform driver and device binding. 
 
-# Platform Devices:
+# Platform Devices
 Platform devices are devices that typically appear as autonomous
 entities in the system. This includes legacy port-based devices and
 host bridges to peripheral buses, and most controllers integrated
@@ -40,3 +40,23 @@ list of resources such as addresses and IRQs
 
 </pre>
 
+# Platform Driver
+Platform drivers follow the standard driver model convention, where
+discovery/enumeration is handled outside the drivers, and drivers
+provide probe() and remove() methods.  They support power management
+and shutdown notifications using the standard conventions
+
+## Platform_drvier defined in include/linux/platform_device.h 
+
+<pre><font color="#87FFAF">struct</font> platform_driver {
+        <font color="#87FFAF">int</font> (*probe)(<font color="#87FFAF">struct</font> platform_device *);
+        <font color="#87FFAF">int</font> (*remove)(<font color="#87FFAF">struct</font> platform_device *);
+        <font color="#87FFAF">void</font> (*shutdown)(<font color="#87FFAF">struct</font> platform_device *);
+        <font color="#87FFAF">int</font> (*suspend)(<font color="#87FFAF">struct</font> platform_device *, pm_message_t state);
+        <font color="#87FFAF">int</font> (*resume)(<font color="#87FFAF">struct</font> platform_device *);
+        <font color="#87FFAF">struct</font> device_driver driver;
+        <font color="#87FFAF">const</font> <font color="#87FFAF">struct</font> platform_device_id *id_table;
+        <font color="#87FFAF">bool</font> prevent_deferred_probe;
+};
+
+</pre>
