@@ -117,3 +117,5 @@ Registering a driver using platform_driver_probe() works just like
 using platform_driver_register(), except that the driver won't
 be probed later if another device registers.  (Which is OK, since
 this interface is only for use with non-hotpluggable devices.)
+
+# [Link to platform device driver](https://github.com/WebEm/embconnect/blob/master/kernel_modules/platform_driver.c)
