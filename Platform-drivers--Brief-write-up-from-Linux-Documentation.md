@@ -1,4 +1,3 @@
-Contents from Linux Documentation.
 
 # Platform Bus
 * This is a virtual bus used to connect devices on the busses with minimal infrastructure. 
