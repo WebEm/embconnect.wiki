@@ -46,7 +46,16 @@ discovery/enumeration is handled outside the drivers, and drivers
 provide probe() and remove() methods.  They support power management
 and shutdown notifications using the standard conventions
 
-## Platform_drvier defined in include/linux/platform_device.h 
+Platform drivers register themselves the normal way::
+
+        int platform_driver_register(struct platform_driver *drv);
+
+Or, in common situations where the device is known not to be hot-pluggable,
+the probe() routine can live in an init section to reduce the driver's
+runtime memory footprint::
+
+
+## Platform_driver defined in include/linux/platform_device.h 
 
 <pre><font color="#87FFAF">struct</font> platform_driver {
         <font color="#87FFAF">int</font> (*probe)(<font color="#87FFAF">struct</font> platform_device *);
