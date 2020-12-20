@@ -1,2 +1,1 @@
-Platform driver example program
-
+[platform device driver.](https://github.com/WebEm/embconnect/blob/master/kernel_modules/platform_driver.c)
